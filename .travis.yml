@@ -1,8 +1,11 @@
 language: java
-sudo: false
+dist: focal
 jdk:
   - openjdk8
   - openjdk11
-branches:
-  only:
-    - master
+install:
+  - ./mvnw install -DskipTests=true -Dmaven.javadoc.skip=true -B -V
+script:
+  - ./mvnw test -B
+after_script:
+  - python3 .travis/skip-report.py

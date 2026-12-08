@@ -1,0 +1,23 @@
+name: seal-build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+      - name: Build jar (tests run on Travis)
+        run: ./mvnw -B -V package -DskipTests -pl main -am
+      - uses: actions/upload-artifact@v4
+        with:
+          name: objenesis-jar
+          path: main/target/objenesis-3.2.jar
+          if-no-files-found: error
